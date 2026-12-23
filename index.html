@@ -136,6 +136,7 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
  <button data-page="acoustic">♫ Division 01</button>
  <button data-page="tactile">〰 Division 02</button>
  <button data-page="bench">🔬 Desk Test</button>
+ <button data-page="toolbox">🧰 Sound & Air Toolbox</button>
  <button data-page="data">⚙ Data</button>
 </nav>
 
@@ -404,6 +405,82 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
  </div>
 </section>
 
+<!-- SOUND, VIBRATION AND AIR TOOLBOX -->
+<section class="page" id="toolbox">
+ <span class="badge">ENGINEERING TOOLBOX</span>
+ <h2>Sound, Vibration & Airflow</h2>
+ <p class="muted">Explore the physical quantities behind sound and mechanical motion. Each tool states what it can—and cannot—tell us.</p>
+
+ <div class="card">
+  <h3>Tool 01 — Wave physics calculator</h3>
+  <p class="muted">Calculate wavelength and period from frequency and an assumed air temperature.</p>
+  <label>Frequency <span class="value" id="physicsFreqLabel">100 Hz</span></label>
+  <input id="physicsFreq" type="range" min="1" max="2000" value="100">
+  <label>Air temperature (°C)</label>
+  <input id="airTemp" type="number" value="20" min="-20" max="50" step="1">
+  <div class="item"><small>Estimated speed of sound</small><div class="stat" id="soundSpeedResult">343.4 m/s</div></div>
+  <div class="grid">
+   <div class="tile"><small>Wavelength</small><div class="stat" id="wavelengthResult">3.43 m</div></div>
+   <div class="tile"><small>Period</small><div class="stat" id="periodResult">10 ms</div></div>
+  </div>
+  <p class="muted">Uses an approximate speed-of-sound formula for air. Wavelength is not the distance a signal can travel.</p>
+ </div>
+
+ <div class="card">
+  <h3>Tool 02 — Pressure and air-particle motion estimator</h3>
+  <p class="muted">Estimate particle velocity and displacement for an ideal travelling plane sound wave in air.</p>
+  <label>RMS sound pressure (Pa)</label>
+  <input id="particlePressure" type="number" min="0" step="any" placeholder="e.g. 0.02">
+  <label>Frequency (Hz)</label>
+  <input id="particleFrequency" type="number" min="0.01" step="any" value="40">
+  <button class="full" onclick="calculateParticleMotion()">Estimate air motion</button>
+  <div class="item"><small>Estimated RMS particle velocity</small><div class="stat" id="particleVelocity">—</div></div>
+  <div class="item"><small>Estimated RMS particle displacement</small><div class="stat" id="particleDisplacement">—</div></div>
+  <p class="muted" id="particleNote">Enter pressure and frequency to calculate.</p>
+  <div class="notice">This is an idealized physics estimate, not a measurement. Near a small speaker, in a room, or in a standing wave, the assumptions may not hold. Very small air-particle motion does not mean a person will feel the wave.</div>
+ </div>
+
+ <div class="card">
+  <h3>Tool 03 — Live microphone spectrum analyser</h3>
+  <p class="muted">View the frequency content picked up by your phone microphone. This requires microphone permission and works only while this page is open.</p>
+  <button class="full" id="micStartButton" onclick="startMicAnalyser()">Enable microphone analyser</button>
+  <button class="full secondary" onclick="stopMicAnalyser()">Stop analyser</button>
+  <canvas id="micCanvas" width="700" height="220"></canvas>
+  <p class="muted" id="micStatus">Microphone is off. No audio is recorded or saved.</p>
+  <div class="notice">Phone microphones and browser audio processing are not calibrated measurement equipment. Low-frequency response may be filtered or inaccurate. This display cannot certify infrasound or sound-pressure level.</div>
+ </div>
+
+ <div class="card">
+  <h3>Tool 04 — Vibration pattern designer</h3>
+  <p class="muted">Create short haptic patterns to study timing and warning rhythms. This uses the phone's own vibration motor, if supported.</p>
+  <label>Pulse duration <span class="value" id="vibePulseLabel">150 ms</span></label>
+  <input id="vibePulse" type="range" min="50" max="500" step="25" value="150">
+  <label>Pause between pulses <span class="value" id="vibeGapLabel">150 ms</span></label>
+  <input id="vibeGap" type="range" min="100" max="1000" step="50" value="150">
+  <label>Number of pulses <span class="value" id="vibeCountLabel">3</span></label>
+  <input id="vibeCount" type="range" min="1" max="6" value="3">
+  <div class="item"><small>Pattern preview</small><div id="vibePreview" class="stat">150–150–150–150–150 ms</div></div>
+  <button class="full" onclick="playVibrationPattern()">▶ Test vibration pattern</button>
+  <button class="full secondary" onclick="stopVibrationPattern()">Stop vibration</button>
+  <p class="muted" id="vibeStatus">Ready. Vibration support varies by device and browser.</p>
+  <div class="notice">This is a contact haptic test: the phone itself vibrates. It is not airborne vibration and cannot demonstrate a non-contact effect.</div>
+ </div>
+
+ <div class="card">
+  <h3>Tool 05 — Distance level estimator</h3>
+  <p class="muted">Estimate ideal free-field sound-level change as distance changes, assuming a point source and no reflections.</p>
+  <label>Reference distance (metres)</label>
+  <input id="distanceReference" type="number" min="0.01" step="any" value="1">
+  <label>Reference level (dB SPL)</label>
+  <input id="distanceLevel" type="number" step="any" value="60">
+  <label>New distance (metres)</label>
+  <input id="distanceTarget" type="number" min="0.01" step="any" value="2">
+  <button class="full" onclick="calculateDistanceLevel()">Estimate level change</button>
+  <div class="result" id="distanceResult">— dB SPL</div>
+  <p class="muted" id="distanceDetails">Idealized estimate only. Real rooms and directional sources behave differently.</p>
+ </div>
+</section>
+
 <!-- DATA -->
 <section class="page" id="data">
  <h2>Data management</h2>
@@ -431,7 +508,7 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
 
 </main>
 
-<footer>IMAD'S LAB · RESEARCH & EXPERIMENTAL ENGINEERING<br>VERSION 2.1 · PHYSICAL TEST BENCH</footer>
+<footer>IMAD'S LAB · RESEARCH & EXPERIMENTAL ENGINEERING<br>VERSION 2.2 · SOUND, VIBRATION & AIR TOOLBOX</footer>
 
 <script>
 // DATABASE AND MIGRATION
@@ -844,6 +921,142 @@ function calculatePressure() {
  $("pressureResult").textContent=db.toFixed(2)+" dB SPL";
  $("pressureDetails").textContent=
   "Calculated from "+p+" Pa RMS relative to 20 µPa.";
+}
+
+// SOUND, VIBRATION AND AIR TOOLBOX
+
+function updateWavePhysics() {
+ const f=Number($("physicsFreq").value);
+ const temp=Number($("airTemp").value);
+ $("physicsFreqLabel").textContent=f+" Hz";
+ if(!Number.isFinite(temp)||temp < -20 || temp > 50) {
+  $("soundSpeedResult").textContent="Check temperature";
+  $("wavelengthResult").textContent="—";
+  $("periodResult").textContent="—";
+  return;
+ }
+ const c=331.3+0.606*temp;
+ $("soundSpeedResult").textContent=c.toFixed(1)+" m/s";
+ $("wavelengthResult").textContent=(c/f).toFixed(3)+" m";
+ $("periodResult").textContent=(1000/f).toFixed(3)+" ms";
+}
+$("physicsFreq").oninput=updateWavePhysics;
+$("airTemp").oninput=updateWavePhysics;
+
+function calculateParticleMotion() {
+ const p=Number($("particlePressure").value);
+ const f=Number($("particleFrequency").value);
+ if(!Number.isFinite(p)||p<=0||!Number.isFinite(f)||f<=0) {
+  $("particleVelocity").textContent="Invalid input";
+  $("particleDisplacement").textContent="—";
+  $("particleNote").textContent="Enter positive RMS pressure and frequency values.";
+  return;
+ }
+ const rho=1.204, c=343.4;
+ const velocity=p/(rho*c);
+ const displacement=velocity/(2*Math.PI*f);
+ $("particleVelocity").textContent=(velocity*1000).toExponential(3)+" mm/s";
+ $("particleDisplacement").textContent=(displacement*1e6).toExponential(3)+" µm";
+ $("particleNote").textContent="Ideal plane-wave estimate at "+f+" Hz using air density 1.204 kg/m³ and sound speed 343.4 m/s. Input pressure is assumed to be a real RMS measurement.";
+}
+
+function calculateDistanceLevel() {
+ const r1=Number($("distanceReference").value);
+ const r2=Number($("distanceTarget").value);
+ const level=Number($("distanceLevel").value);
+ if(!Number.isFinite(r1)||r1<=0||!Number.isFinite(r2)||r2<=0||!Number.isFinite(level)) {
+  $("distanceResult").textContent="Invalid input";
+  $("distanceDetails").textContent="Distances must be greater than zero.";
+  return;
+ }
+ const estimate=level-20*Math.log10(r2/r1);
+ $("distanceResult").textContent=estimate.toFixed(2)+" dB SPL";
+ $("distanceDetails").textContent="Ideal free-field change: "+(estimate-level).toFixed(2)+" dB relative to the reference level. This is not a prediction for a reflective room or a real phone speaker.";
+}
+
+let micContext=null,micStream=null,micAnalyser=null,micFrame=null;
+async function startMicAnalyser() {
+ stopMicAnalyser();
+ try {
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error("Microphone access is unavailable in this browser or page context.");
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  micContext=new(window.AudioContext||window.webkitAudioContext)();
+  await micContext.resume();
+  const source=micContext.createMediaStreamSource(micStream);
+  micAnalyser=micContext.createAnalyser();
+  micAnalyser.fftSize=2048;
+  micAnalyser.smoothingTimeConstant=0.75;
+  source.connect(micAnalyser);
+  $("micStatus").textContent="Microphone active. Live spectrum only; audio is not recorded or saved.";
+  drawMicSpectrum();
+ } catch(e) {
+  stopMicAnalyser();
+  $("micStatus").textContent="Could not start microphone: "+e.message;
+ }
+}
+function drawMicSpectrum() {
+ if(!micAnalyser)return;
+ const canvas=$("micCanvas"),ctx=canvas.getContext("2d");
+ const data=new Uint8Array(micAnalyser.frequencyBinCount);
+ micAnalyser.getByteFrequencyData(data);
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const bars=64,step=Math.max(1,Math.floor(data.length/bars));
+ const width=canvas.width/bars;
+ for(let i=0;i<bars;i++) {
+  let sum=0;
+  for(let j=0;j<step;j++)sum+=data[i*step+j]||0;
+  const value=sum/step;
+  const height=value/255*(canvas.height-22);
+  ctx.fillStyle="#55dbc5";
+  ctx.fillRect(i*width,canvas.height-height,width-2,height);
+ }
+ ctx.fillStyle="#94a7ba";
+ ctx.font="12px Arial";
+ ctx.fillText("Low frequency",8,14);
+ ctx.fillText("Higher frequency →",canvas.width-145,14);
+ micFrame=requestAnimationFrame(drawMicSpectrum);
+}
+function stopMicAnalyser() {
+ if(micFrame)cancelAnimationFrame(micFrame);
+ micFrame=null;
+ if(micStream)micStream.getTracks().forEach(track=>track.stop());
+ micStream=null;
+ if(micContext) {
+  const old=micContext;micContext=null;
+  old.close().catch(()=>{});
+ }
+ micAnalyser=null;
+ if($("micStatus"))$("micStatus").textContent="Microphone is off. No audio is recorded or saved.";
+}
+
+function updateVibrationPreview() {
+ const pulse=Number($("vibePulse").value);
+ const gap=Number($("vibeGap").value);
+ const count=Number($("vibeCount").value);
+ $("vibePulseLabel").textContent=pulse+" ms";
+ $("vibeGapLabel").textContent=gap+" ms";
+ $("vibeCountLabel").textContent=count;
+ const pattern=[];
+ for(let i=0;i<count;i++) {
+  pattern.push(pulse);
+  if(i<count-1)pattern.push(gap);
+ }
+ $("vibePreview").textContent=pattern.join("–")+" ms";
+ return pattern;
+}
+["vibePulse","vibeGap","vibeCount"].forEach(id=>$(id).oninput=updateVibrationPreview);
+function playVibrationPattern() {
+ const pattern=updateVibrationPreview();
+ if(!navigator.vibrate) {
+  $("vibeStatus").textContent="This device or browser does not support the vibration API. Try a supported Android browser.";
+  return;
+ }
+ const ok=navigator.vibrate(pattern);
+ $("vibeStatus").textContent=ok===false?"The browser declined the vibration request.":"Pattern requested. The phone may vibrate if supported.";
+}
+function stopVibrationPattern() {
+ if(navigator.vibrate)navigator.vibrate(0);
+ $("vibeStatus").textContent="Vibration stop requested.";
 }
 
 // DATA EXPORT AND IMPORT
