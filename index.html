@@ -135,6 +135,7 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
  <button data-page="experiments">🧪 Experiments</button>
  <button data-page="acoustic">♫ Division 01</button>
  <button data-page="tactile">〰 Division 02</button>
+ <button data-page="bench">🔬 Desk Test</button>
  <button data-page="data">⚙ Data</button>
 </nav>
 
@@ -341,6 +342,68 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
  </div>
 </section>
 
+<!-- PHYSICAL TEST BENCH -->
+<section class="page" id="bench">
+ <span class="badge">DIVISION 02 · PHYSICAL TEST BENCH</span>
+ <h2>Non-contact desk experiments</h2>
+ <p class="muted">A controlled test programme for the idea: can a phone create a detectable physical effect at a distance, without anyone touching it or consciously hearing it?</p>
+ <div class="notice"><b>Reality check:</b> a phone speaker is not an established way to create a useful, inaudible, felt sensation across a room. Most phone speakers cannot reproduce strong 1–20 Hz airborne pressure. This bench measures what the phone and its sensors can actually do; it does not assume success.</div>
+ <div class="card">
+  <h3>Safety and setup</h3>
+  <ol>
+   <li>Place the Galaxy A5 on a stable, level desk, away from the edge.</li>
+   <li>Do not use its vibration motor. Keep the phone stationary.</li>
+   <li>Keep volume low. Stop if the tone is uncomfortable, rattling, or unexpectedly loud.</li>
+   <li>For a genuine distance test, use a second device as the observer/sensor, or a separate external measurement instrument. The source phone cannot reliably measure its own airborne effect.</li>
+  </ol>
+  <p class="muted">Do not place objects on the speaker or block its openings. Do not use high-power amplifiers or attempt to create intense low-frequency exposure.</p>
+ </div>
+ <div class="card">
+  <h3>Test A — Sensor capability check</h3>
+  <p class="muted">Checks whether this browser can read the phone's motion sensors. It does not prove airborne movement.</p>
+  <button class="full" id="motionPermissionButton" onclick="enableMotion()">Enable motion sensor</button>
+  <div class="item"><b>Live acceleration (including gravity)</b><div class="stat" id="motionValue">Waiting for permission</div><small id="motionStatus">Keep the phone still while checking.</small></div>
+  <button class="full secondary" onclick="captureMotionBaseline()">Record 10-second stationary baseline</button>
+  <div class="muted" id="baselineResult">No baseline recorded.</div>
+ </div>
+ <div class="card">
+  <h3>Test B — Low-frequency speaker output</h3>
+  <p class="muted">A cautious electrical audio test, not an infrasound generator. Use only brief, low-level trials. The speaker may be unable to reproduce the selected frequency.</p>
+  <label>Test frequency <span class="value" id="benchFreqLabel">40 Hz</span></label>
+  <input id="benchFreq" type="range" min="20" max="200" value="40">
+  <label>Output level <span class="value" id="benchLevelLabel">2%</span></label>
+  <input id="benchLevel" type="range" min="1" max="5" value="2">
+  <label>Trial duration</label>
+  <select id="benchDuration"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option></select>
+  <button class="full" onclick="startBenchTone()">▶ Start brief test tone</button>
+  <button class="full danger" onclick="stopBenchTone()">■ Stop tone</button>
+  <p class="muted" id="benchToneStatus">Output stopped.</p>
+ </div>
+ <div class="card">
+  <h3>Test C — Controlled observation log</h3>
+  <p class="muted">Compare a control condition (tone off) with a test condition (tone on). Keep the setup and distance unchanged. Ideally have another person observe from a marked position without being told which trial is active; do not use people as a substitute for instruments or expose them to uncomfortable sound.</p>
+  <label>Trial condition</label>
+  <select id="benchCondition"><option>Control — output off</option><option>Test — low-frequency output on</option><option>Distance observation — output off</option><option>Distance observation — output on</option></select>
+  <label>Distance from source (cm)</label>
+  <input id="benchDistance" type="number" min="0" step="1" placeholder="e.g. 50">
+  <label>What was observed? (include no effect if none)</label>
+  <textarea id="benchObservation" placeholder="Record visible movement, audible sound, sensor reading, or no detectable effect."></textarea>
+  <label>Measurement tool</label>
+  <select id="benchInstrument"><option>Visual observation only</option><option>Second phone accelerometer</option><option>External accelerometer / vibration meter</option><option>Microphone / sound meter (un calibrated)</option><option>Calibrated acoustic measurement equipment</option></select>
+  <button class="full" onclick="saveBenchTrial()">Save trial to experiment journal</button>
+ </div>
+ <div class="card">
+  <h3>Further experiments to add later</h3>
+  <div class="item"><b>1. Distance decay</b><p class="muted">Repeat at fixed distances and compare measured levels. Airborne pressure normally decreases with distance, depending on room and source.</p></div>
+  <div class="item"><b>2. Frequency response</b><p class="muted">Compare several frequencies at the same safe output setting. Record what the speaker actually reproduces, not just the selected value.</p></div>
+  <div class="item"><b>3. Blind A/B trials</b><p class="muted">Randomize output-on and output-off trials and record observations before revealing the condition.</p></div>
+  <div class="item"><b>4. Mechanical isolation</b><p class="muted">Compare the phone on a soft isolation pad versus a rigid desk to identify structure-borne vibration.</p></div>
+  <div class="item"><b>5. Independent sensor</b><p class="muted">Use a second device or proper vibration sensor at the observation point. A source phone's own accelerometer mostly measures its own movement.</p></div>
+  <div class="item"><b>6. Acoustic measurement</b><p class="muted">Use a microphone and calibrated measurement chain with a known low-frequency response. Ordinary phone microphones and sound-meter apps are not reliable at infrasonic frequencies.</p></div>
+  <div class="item"><b>7. Alternative transducers</b><p class="muted">If the phone speaker cannot generate the required pressure, investigate suitable external low-frequency transducers and measurement equipment as a separate hardware project.</p></div>
+ </div>
+</section>
+
 <!-- DATA -->
 <section class="page" id="data">
  <h2>Data management</h2>
@@ -368,7 +431,7 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
 
 </main>
 
-<footer>IMAD'S LAB · RESEARCH & EXPERIMENTAL ENGINEERING<br>VERSION 2.0</footer>
+<footer>IMAD'S LAB · RESEARCH & EXPERIMENTAL ENGINEERING<br>VERSION 2.1 · PHYSICAL TEST BENCH</footer>
 
 <script>
 // DATABASE AND MIGRATION
@@ -674,6 +737,98 @@ function drawTactile() {
   if(i===0)x.moveTo(i,y);else x.lineTo(i,y);
  }
  x.stroke();
+}
+
+// PHYSICAL TEST BENCH
+let benchContext=null, benchOsc=null, benchGain=null, benchStopTimer=null;
+let motionSamples=[], motionListening=false, baselineTimer=null;
+$("benchFreq").oninput=()=> $("benchFreqLabel").textContent=$("benchFreq").value+" Hz";
+$("benchLevel").oninput=()=> $("benchLevelLabel").textContent=$("benchLevel").value+"%";
+
+async function enableMotion() {
+ try {
+  if(typeof DeviceMotionEvent==="undefined") throw new Error("Motion sensors are not exposed by this browser.");
+  if(typeof DeviceMotionEvent.requestPermission==="function") {
+   const permission=await DeviceMotionEvent.requestPermission();
+   if(permission!=="granted") throw new Error("Motion permission was not granted.");
+  }
+  if(!motionListening) {
+   window.addEventListener("devicemotion",onBenchMotion);
+   motionListening=true;
+  }
+  $("motionStatus").textContent="Sensor listener active. Keep the phone still.";
+ } catch(e) {
+  $("motionStatus").textContent="Sensor unavailable: "+e.message;
+ }
+}
+function onBenchMotion(event) {
+ const a=event.accelerationIncludingGravity||event.acceleration;
+ if(!a||a.x==null||a.y==null||a.z==null) {
+  $("motionValue").textContent="No sensor data";
+  return;
+ }
+ const magnitude=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+ $("motionValue").textContent=magnitude.toFixed(3)+" m/s²";
+ motionSamples.push({t:Date.now(),m:magnitude});
+ if(motionSamples.length>1200) motionSamples.shift();
+}
+function captureMotionBaseline() {
+ if(!motionListening) { $("baselineResult").textContent="Enable the motion sensor first."; return; }
+ const start=motionSamples.length;
+ $("baselineResult").textContent="Recording baseline for 10 seconds. Keep the phone still...";
+ setTimeout(()=>{
+  const values=motionSamples.slice(start).map(x=>x.m);
+  if(values.length<5) { $("baselineResult").textContent="Not enough sensor samples. Try again or check sensor support."; return; }
+  const mean=values.reduce((a,b)=>a+b,0)/values.length;
+  const variance=values.reduce((s,v)=>s+(v-mean)*(v-mean),0)/values.length;
+  $("baselineResult").textContent="Baseline: "+values.length+" samples; mean magnitude "+mean.toFixed(3)+" m/s²; standard deviation "+Math.sqrt(variance).toFixed(4)+" m/s². This is a phone-motion baseline, not an airborne-pressure measurement.";
+ },10000);
+}
+function stopBenchTone() {
+ if(benchStopTimer) clearTimeout(benchStopTimer);
+ benchStopTimer=null;
+ if(benchGain&&benchContext) {
+  try { benchGain.gain.cancelScheduledValues(benchContext.currentTime); benchGain.gain.setTargetAtTime(0,benchContext.currentTime,0.025); } catch(e){}
+ }
+ if(benchOsc) {
+  const old=benchOsc; benchOsc=null;
+  setTimeout(()=>{try{old.stop()}catch(e){}},120);
+ }
+ $("benchToneStatus").textContent="Output stopped.";
+}
+async function startBenchTone() {
+ stopBenchTone();
+ try {
+  benchContext=benchContext||(new (window.AudioContext||window.webkitAudioContext)());
+  await benchContext.resume();
+  benchOsc=benchContext.createOscillator();
+  benchGain=benchContext.createGain();
+  benchOsc.type="sine";
+  benchOsc.frequency.value=Number($("benchFreq").value);
+  benchGain.gain.value=0;
+  benchOsc.connect(benchGain); benchGain.connect(benchContext.destination);
+  benchOsc.start();
+  benchGain.gain.setTargetAtTime(Number($("benchLevel").value)/100,benchContext.currentTime,0.08);
+  const duration=Number($("benchDuration").value);
+  $("benchToneStatus").textContent="Playing "+$("benchFreq").value+" Hz at "+$("benchLevel").value+"% for "+duration+" seconds. Hardware response is unknown.";
+  benchStopTimer=setTimeout(stopBenchTone,duration*1000);
+ } catch(e) {
+  $("benchToneStatus").textContent="Audio output unavailable: "+e.message;
+ }
+}
+function saveBenchTrial() {
+ const observation=$("benchObservation").value.trim();
+ if(!observation) { alert("Record an observation, including 'no detectable effect' if applicable."); return; }
+ db.experiments.unshift({
+  id:Date.now(),name:"Desk test — "+$("benchCondition").value,
+  division:"Division 02 - Airborne Tactile Acoustics",
+  method:"Condition: "+$("benchCondition").value+"; Distance: "+($("benchDistance").value||"not recorded")+" cm; Instrument: "+$("benchInstrument").value+". Frequency setting: "+$("benchFreq").value+" Hz; output setting: "+$("benchLevel").value+"%.",
+  results:observation+"\nNote: phone-generated tone and browser sensor data are not calibrated measurements of airborne infrasound.",
+  date:new Date().toLocaleString()
+ });
+ $("benchObservation").value="";
+ saveDB();
+ alert("Desk-test trial saved to the experiment journal.");
 }
 
 // PRESSURE CALCULATOR
