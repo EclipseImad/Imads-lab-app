@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Imad's Lab V2</title>
+
+<style>
+:root {
+ --bg:#101722;
+ --panel:#1a2635;
+ --panel2:#223246;
+ --accent:#55dbc5;
+ --text:#edf5fa;
+ --muted:#94a7ba;
+ --border:#304154;
+ --red:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#152334;
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;gap:12px;
+}
+.logo{
+ width:46px;height:46px;border-radius:13px;
+ background:#24483f;color:var(--accent);
+ display:grid;place-items:center;font-size:25px;
+}
+.brand small{color:var(--accent);letter-spacing:2px;font-size:10px}
+.brand h1{margin:4px 0;font-size:21px}
+.brand p{margin:0;color:var(--muted);font-size:11px}
+nav{
+ display:flex;gap:7px;padding:10px;
+ overflow-x:auto;background:#152334;
+ position:sticky;top:0;z-index:5;
+}
+button{
+ border:0;border-radius:9px;padding:12px 14px;
+ background:var(--accent);color:#10221f;
+ font-weight:bold;cursor:pointer;
+}
+nav button{
+ background:var(--panel);color:var(--muted);
+ border:1px solid var(--border);white-space:nowrap;
+}
+nav button.active{background:var(--accent);color:#10221f}
+main{max-width:850px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:21px;margin:12px 0}
+h3{font-size:15px}
+p{line-height:1.55}
+.muted{color:var(--muted);font-size:12px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ padding:16px;border-radius:13px;margin:13px 0;
+}
+.hero{
+ background:linear-gradient(140deg,#1e4142,#1a2635);
+ border:1px solid #35605c;border-radius:16px;
+ padding:22px;margin-bottom:18px;
+}
+.hero h2{color:var(--accent);font-size:27px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:14px;
+}
+.tile .symbol{font-size:25px}
+.tile h3{margin:10px 0 5px}
+.tile p{font-size:11px;color:var(--muted);margin:0}
+.stat{font-size:24px;color:var(--accent);font-weight:bold}
+label{display:block;margin-top:15px;color:#c1d0db;font-size:13px}
+input,textarea,select{
+ display:block;width:100%;padding:12px;margin-top:7px;
+ border-radius:8px;border:1px solid var(--border);
+ background:#111c29;color:var(--text);font-size:14px;
+}
+input[type=range]{padding:0;accent-color:var(--accent)}
+textarea{min-height:90px;resize:vertical}
+button.full{width:100%;margin-top:12px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.danger{background:#542e38;color:#ffb5b5}
+.value{float:right;color:var(--accent)}
+.item{
+ padding:13px;background:#152334;
+ border:1px solid var(--border);border-radius:10px;
+ margin:9px 0;overflow-wrap:anywhere;
+}
+.item small{color:var(--muted)}
+.item button{margin-top:10px}
+canvas{
+ display:block;width:100%;height:170px;
+ background:#101722;border-radius:9px;
+}
+.badge{
+ display:inline-block;background:#24483f;
+ color:var(--accent);padding:5px 9px;
+ border-radius:20px;font-size:10px;
+}
+.notice{
+ background:#293344;border-left:3px solid var(--accent);
+ padding:12px;border-radius:7px;
+ color:#c5d2dd;font-size:12px;line-height:1.5;
+}
+footer{text-align:center;color:#718397;padding:30px;font-size:11px}
+hr{border:0;border-top:1px solid var(--border);margin:16px 0}
+.result{font-size:22px;color:var(--accent);font-weight:bold}
+@media(max-width:380px){main{padding:10px}.grid{gap:7px}.tile{padding:10px}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚗</div>
+ <div class="brand">
+  <small>INDEPENDENT RESEARCH</small>
+  <h1>IMAD'S LAB</h1>
+  <p>Think. Experiment. Invent.</p>
+ </div>
+</header>
+
+<nav id="navigation">
+ <button class="active" data-page="home">⌂ Home</button>
+ <button data-page="projects">▣ Projects</button>
+ <button data-page="research">📚 Research</button>
+ <button data-page="experiments">🧪 Experiments</button>
+ <button data-page="acoustic">♫ Division 01</button>
+ <button data-page="tactile">〰 Division 02</button>
+ <button data-page="data">⚙ Data</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <span class="badge">RESEARCH PLATFORM V2</span>
+  <h2>Welcome to your laboratory.</h2>
+  <p>Explore scientific ideas, design experiments and develop new inventions.</p>
+  <button onclick="showPage('projects')">Explore projects →</button>
+ </div>
+
+ <h2>Laboratory overview</h2>
+ <div class="grid">
+  <div class="tile"><div class="symbol">💡</div><h3>Projects</h3><div class="stat" id="projectCount">0</div><p>Registered inventions</p></div>
+  <div class="tile"><div class="symbol">📚</div><h3>Research</h3><div class="stat" id="noteCount">0</div><p>Saved notes</p></div>
+  <div class="tile"><div class="symbol">🧪</div><h3>Experiments</h3><div class="stat" id="experimentCount">0</div><p>Recorded tests</p></div>
+  <div class="tile"><div class="symbol">〰</div><h3>Divisions</h3><div class="stat">02</div><p>Active research divisions</p></div>
+ </div>
+
+ <div class="card">
+  <h3>Division 01 — Acoustic Warning</h3>
+  <p class="muted">Progressive acoustic warning signals and auditory perception research.</p>
+  <button class="full" onclick="showPage('acoustic')">Open Division 01</button>
+ </div>
+
+ <div class="card">
+  <h3>Division 02 — Airborne Tactile Acoustics</h3>
+  <p class="muted">Investigating low-frequency airborne pressure waves and measurable mechanical responses.</p>
+  <button class="full" onclick="showPage('tactile')">Open Division 02</button>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects">
+ <h2>Project management</h2>
+ <p class="muted">Organize your inventions and their development stages.</p>
+ <div class="card">
+  <h3>New project</h3>
+  <label>Project name</label>
+  <input id="projectName" placeholder="Name of invention">
+  <label>Description</label>
+  <textarea id="projectDescription" placeholder="Describe the concept"></textarea>
+  <label>Status</label>
+  <select id="projectStatus">
+   <option>Research</option><option>Design</option>
+   <option>Prototype</option><option>Testing</option>
+   <option>Completed</option>
+  </select>
+  <button class="full" onclick="addProject()">Save project</button>
+ </div>
+ <h3>Registered projects</h3>
+ <div id="projectList"></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="page" id="research">
+ <h2>Research notebook</h2>
+ <p class="muted">Record scientific findings, references and questions.</p>
+ <div class="card">
+  <label>Research title</label>
+  <input id="noteTitle" placeholder="Research subject">
+  <label>Research division</label>
+  <select id="noteDivision">
+   <option>General research</option>
+   <option>Division 01 - Acoustic Warning</option>
+   <option>Division 02 - Airborne Tactile Acoustics</option>
+  </select>
+  <label>Content</label>
+  <textarea id="noteContent" placeholder="Write your research..."></textarea>
+  <button class="full" onclick="addNote()">Save research note</button>
+ </div>
+ <div id="noteList"></div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section class="page" id="experiments">
+ <h2>Experiment journal</h2>
+ <p class="muted">Record methods, conditions, measurements and results.</p>
+ <div class="card">
+  <label>Experiment name</label>
+  <input id="experimentName" placeholder="Experiment name">
+  <label>Research division</label>
+  <select id="experimentDivision">
+   <option>Division 01 - Acoustic Warning</option>
+   <option>Division 02 - Airborne Tactile Acoustics</option>
+   <option>General research</option>
+  </select>
+  <label>Method</label>
+  <textarea id="experimentMethod" placeholder="What did you do?"></textarea>
+  <label>Observations and results</label>
+  <textarea id="experimentResults" placeholder="What did you discover?"></textarea>
+  <button class="full" onclick="addExperiment()">Save experiment</button>
+ </div>
+ <div id="experimentList"></div>
+</section>
+
+<!-- DIVISION 01 -->
+<section class="page" id="acoustic">
+ <span class="badge">DIVISION 01</span>
+ <h2>Acoustic Warning Laboratory</h2>
+ <p class="muted">Experimental audible warning signal generator.</p>
+
+ <div class="card">
+  <h3>Signal configuration</h3>
+  <label>Frequency <span class="value" id="freqLabel">700 Hz</span></label>
+  <input id="frequency" type="range" min="200" max="2000" value="700">
+  <label>Intensity <span class="value" id="volumeLabel">5%</span></label>
+  <input id="volume" type="range" min="1" max="15" value="5">
+  <label>Signal mode</label>
+  <select id="soundMode">
+   <option value="continuous">A - Continuous tone</option>
+   <option value="pulse">B - Repeating pulses</option>
+   <option value="sweep">C - Frequency modulation</option>
+   <option value="approach">D - Simulated approach</option>
+  </select>
+  <label>Pulse interval <span class="value" id="intervalLabel">700 ms</span></label>
+  <input id="interval" type="range" min="200" max="1500" value="700">
+ </div>
+
+ <div class="card">
+  <h3>Waveform monitor</h3>
+  <canvas id="audioCanvas" width="600" height="180"></canvas>
+  <button class="full" onclick="startAudio()">▶ START</button>
+  <button class="full danger" onclick="stopAudio()">■ STOP</button>
+  <p class="muted" id="audioStatus">System ready.</p>
+  <button class="secondary full" onclick="saveAudioRecord()">Save configuration</button>
+ </div>
+ <div class="notice">These are audible experimental signals. The simulation does not measure distance or detect pedestrians.</div>
+</section>
+
+<!-- DIVISION 02 -->
+<section class="page" id="tactile">
+ <span class="badge">DIVISION 02</span>
+ <h2>Airborne Tactile Acoustics</h2>
+ <p class="muted">Research into low-frequency airborne pressure oscillations and measurable mechanical response.</p>
+
+ <div class="notice">
+  RESEARCH MODE: This module visualizes mathematical signals. It does not generate or measure infrasound, body vibration or acoustic pressure.
+ </div>
+
+ <div class="card">
+  <h3>Frequency Explorer</h3>
+  <label>Frequency <span class="value" id="tactileFreqLabel">5 Hz</span></label>
+  <input id="tactileFreq" type="range" min="1" max="20" step="0.5" value="5">
+  <label>Waveform type</label>
+  <select id="waveType">
+   <option value="sine">Sine wave</option>
+   <option value="square">Square wave</option>
+   <option value="triangle">Triangle wave</option>
+   <option value="sawtooth">Sawtooth wave</option>
+  </select>
+  <label>Display cycles <span class="value" id="cyclesLabel">3</span></label>
+  <input id="cycles" type="range" min="1" max="8" value="3">
+  <button class="full" onclick="drawTactile()">Update visualization</button>
+ </div>
+
+ <div class="card">
+  <h3>Waveform visualization</h3>
+  <canvas id="tactileCanvas" width="700" height="220"></canvas>
+  <p class="muted" id="waveInfo">5 Hz · Sine wave</p>
+ </div>
+
+ <div class="card">
+  <h3>Frequency reference</h3>
+  <div class="item"><b>1–19 Hz</b><p class="muted">Below the conventional lower boundary of human hearing. Tactile perception is not guaranteed.</p></div>
+  <div class="item"><b>20 Hz</b><p class="muted">Approximate conventional lower boundary of human hearing. Actual thresholds vary.</p></div>
+  <p class="muted">Frequency alone does not determine whether a signal is felt or heard. Acoustic pressure, exposure conditions and individual sensitivity matter.</p>
+ </div>
+
+ <div class="card">
+  <h3>Acoustic pressure calculator</h3>
+  <p class="muted">Convert a pressure value into sound pressure level (SPL), using the standard air reference pressure of 20 micropascals.</p>
+  <label>RMS pressure (Pascals)</label>
+  <input type="number" id="pressureInput" min="0" step="any" placeholder="Enter pressure in Pa">
+  <button class="full" onclick="calculatePressure()">Calculate SPL</button>
+  <div class="result" id="pressureResult">— dB SPL</div>
+  <p class="muted" id="pressureDetails">A mathematical conversion, not a phone measurement.</p>
+ </div>
+
+ <div class="card">
+  <h3>Research questions</h3>
+  <div class="item">1. How does frequency affect measurable body-surface vibration?</div>
+  <div class="item">2. How does acoustic pressure relate to hearing and tactile thresholds?</div>
+  <div class="item">3. Which sensors can measure low-frequency mechanical response?</div>
+  <div class="item">4. How can hearing and tactile perception be distinguished experimentally?</div>
+ </div>
+
+ <div class="card">
+  <h3>Record a research experiment</h3>
+  <label>Experiment title</label>
+  <input id="tactileExperimentTitle" placeholder="e.g. Frequency simulation 001">
+  <label>Frequency studied (Hz)</label>
+  <input id="tactileExperimentFreq" type="number" min="0" step="any" placeholder="e.g. 5">
+  <label>Equipment and method</label>
+  <textarea id="tactileExperimentMethod" placeholder="Describe the equipment and method."></textarea>
+  <label>Actual measurements</label>
+  <textarea id="tactileExperimentMeasurement" placeholder="Enter actual measured data, or state that this is a simulation."></textarea>
+  <label>Observations</label>
+  <textarea id="tactileExperimentObservation" placeholder="Record observations and limitations."></textarea>
+  <button class="full" onclick="saveTactileExperiment()">Save Division 02 record</button>
+ </div>
+</section>
+
+<!-- DATA -->
+<section class="page" id="data">
+ <h2>Data management</h2>
+ <p class="muted">Protect and transfer your laboratory records.</p>
+
+ <div class="card">
+  <h3>Export laboratory data</h3>
+  <p class="muted">Download a JSON backup containing projects, notes and experiment records.</p>
+  <button class="full" onclick="exportData()">↓ Export backup</button>
+ </div>
+
+ <div class="card">
+  <h3>Import laboratory data</h3>
+  <p class="muted">Restore a previous Imad's Lab JSON backup. Imported records are added to your existing records.</p>
+  <input type="file" id="importFile" accept=".json,application/json">
+  <button class="full secondary" onclick="importData()">Import backup</button>
+ </div>
+
+ <div class="card">
+  <h3>Storage information</h3>
+  <p class="muted" id="storageInfo">Calculating...</p>
+  <div class="notice">Data is currently stored in this browser on this device. It is not yet synchronized with GitHub or another account.</div>
+ </div>
+</section>
+
+</main>
+
+<footer>IMAD'S LAB · RESEARCH & EXPERIMENTAL ENGINEERING<br>VERSION 2.0</footer>
+
+<script>
+// DATABASE AND MIGRATION
+
+const KEY = "imads_lab_v2";
+const OLDKEY = "imads_lab_v1";
+
+function readJSON(key) {
+ try { return JSON.parse(localStorage.getItem(key)); }
+ catch(e) { return null; }
+}
+
+function initialDatabase() {
+ const old = readJSON(OLDKEY);
+ return {
+  projects: old && Array.isArray(old.projects) ? old.projects : [],
+  notes: old && Array.isArray(old.notes) ? old.notes : [],
+  experiments: old && Array.isArray(old.experiments) ? old.experiments : []
+ };
+}
+
+let db = readJSON(KEY);
+if (!db || !Array.isArray(db.projects) ||
+ !Array.isArray(db.notes) || !Array.isArray(db.experiments)) {
+ db = initialDatabase();
+}
+
+function saveDB() {
+ try {
+  localStorage.setItem(KEY,JSON.stringify(db));
+  renderAll();
+ } catch(e) {
+  alert("Could not save. Storage may be full. Export your data.");
+ }
+}
+
+function esc(s) {
+ return String(s ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function showPage(name) {
+ stopAudio();
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===name);
+ });
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+// PROJECTS
+
+function addProject() {
+ const name=document.getElementById("projectName").value.trim();
+ if(!name) return alert("Enter a project name.");
+ db.projects.unshift({
+  id:Date.now(),name,
+  description:document.getElementById("projectDescription").value,
+  status:document.getElementById("projectStatus").value,
+  date:new Date().toLocaleString()
+ });
+ document.getElementById("projectName").value="";
+ document.getElementById("projectDescription").value="";
+ saveDB();
+}
+
+function renderProjects() {
+ document.getElementById("projectList").innerHTML=db.projects.length?
+ db.projects.map(x=>`
+ <div class="item">
+ <h3>${esc(x.name)}</h3>
+ <small>${esc(x.status)} · ${esc(x.date)}</small>
+ <p class="muted">${esc(x.description)}</p>
+ <button class="danger" onclick="removeRecord('projects',${Number(x.id)})">Delete</button>
+ </div>`).join(""):'<p class="muted">No projects recorded.</p>';
+}
+
+// RESEARCH
+
+function addNote() {
+ const title=document.getElementById("noteTitle").value.trim();
+ const content=document.getElementById("noteContent").value.trim();
+ if(!title||!content) return alert("Enter a title and content.");
+ db.notes.unshift({
+  id:Date.now(),title,content,
+  division:document.getElementById("noteDivision").value,
+  date:new Date().toLocaleString()
+ });
+ document.getElementById("noteTitle").value="";
+ document.getElementById("noteContent").value="";
+ saveDB();
+}
+
+function renderNotes() {
+ document.getElementById("noteList").innerHTML=db.notes.length?
+ db.notes.map(x=>`
+ <div class="item">
+ <h3>${esc(x.title)}</h3>
+ <small>${esc(x.division||"General research")} · ${esc(x.date)}</small>
+ <p class="muted">${esc(x.content)}</p>
+ <button class="danger" onclick="removeRecord('notes',${Number(x.id)})">Delete</button>
+ </div>`).join(""):'<p class="muted">No research notes yet.</p>';
+}
+
+// EXPERIMENTS
+
+function addExperiment() {
+ const name=document.getElementById("experimentName").value.trim();
+ if(!name) return alert("Enter an experiment name.");
+ db.experiments.unshift({
+  id:Date.now(),name,
+  division:document.getElementById("experimentDivision").value,
+  method:document.getElementById("experimentMethod").value,
+  results:document.getElementById("experimentResults").value,
+  date:new Date().toLocaleString()
+ });
+ ["experimentName","experimentMethod","experimentResults"].forEach(id=>document.getElementById(id).value="");
+ saveDB();
+}
+
+function saveTactileExperiment() {
+ const title=document.getElementById("tactileExperimentTitle").value.trim();
+ if(!title) return alert("Enter an experiment title.");
+ const freq=document.getElementById("tactileExperimentFreq").value;
+ db.experiments.unshift({
+  id:Date.now(),name:title,
+  division:"Division 02 - Airborne Tactile Acoustics",
+  method:"Frequency: "+freq+" Hz. "+document.getElementById("tactileExperimentMethod").value,
+  results:"Measurements: "+document.getElementById("tactileExperimentMeasurement").value+
+   "\nObservations: "+document.getElementById("tactileExperimentObservation").value,
+  date:new Date().toLocaleString()
+ });
+ saveDB();
+ alert("Research record saved.");
+}
+
+function renderExperiments() {
+ document.getElementById("experimentList").innerHTML=db.experiments.length?
+ db.experiments.map(x=>`
+ <div class="item">
+ <h3>${esc(x.name)}</h3>
+ <small>${esc(x.division||"General research")} · ${esc(x.date)}</small>
+ <p class="muted"><b>Method:</b> ${esc(x.method)}</p>
+ <p class="muted"><b>Results:</b> ${esc(x.results)}</p>
+ <button class="danger" onclick="removeRecord('experiments',${Number(x.id)})">Delete</button>
+ </div>`).join(""):'<p class="muted">No experiments recorded.</p>';
+}
+
+function removeRecord(type,id) {
+ if(!confirm("Delete this record?")) return;
+ db[type]=db[type].filter(x=>Number(x.id)!==id);
+ saveDB();
+}
+
+// ACOUSTIC DIVISION 01
+
+let audioCtx=null,osc=null,gain=null,analyser=null;
+let audioActive=false,audioStart=0,raf=null;
+
+const $=id=>document.getElementById(id);
+
+$("frequency").oninput=()=> $("freqLabel").textContent=$("frequency").value+" Hz";
+$("volume").oninput=()=> $("volumeLabel").textContent=$("volume").value+"%";
+$("interval").oninput=()=> $("intervalLabel").textContent=$("interval").value+" ms";
+
+function stopAudio() {
+ audioActive=false;
+ if(raf) cancelAnimationFrame(raf);
+ if(gain&&audioCtx) {
+  gain.gain.cancelScheduledValues(audioCtx.currentTime);
+  gain.gain.setTargetAtTime(0,audioCtx.currentTime,0.03);
+ }
+ if(osc) {
+  const old=osc;osc=null;
+  setTimeout(()=>{try{old.stop()}catch(e){}},150);
+ }
+ $("audioStatus").textContent="Experiment stopped.";
+}
+
+function startAudio() {
+ stopAudio();
+ try {
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  audioCtx.resume();
+  osc=audioCtx.createOscillator();
+  gain=audioCtx.createGain();
+  analyser=audioCtx.createAnalyser();
+  analyser.fftSize=512;
+  osc.type="sine";
+  gain.gain.value=0;
+  osc.connect(gain);
+  gain.connect(analyser);
+  analyser.connect(audioCtx.destination);
+  osc.start();
+  audioActive=true;
+  audioStart=performance.now();
+  $("audioStatus").textContent="Signal active.";
+  audioUpdate();
+ } catch(e) {
+  $("audioStatus").textContent="Audio error: "+e.message;
+ }
+}
+
+function audioUpdate() {
+ if(!audioActive)return;
+ const t=(performance.now()-audioStart)/1000;
+ const f=Number($("frequency").value);
+ const v=Number($("volume").value)/100;
+ const mode=$("soundMode").value;
+ let amp=v, hz=f;
+
+ if(mode==="pulse") {
+  amp=Math.sin(2*Math.PI*t/(Number($("interval").value)/1000))>0?v:0.001;
+ }
+ if(mode==="sweep") hz=f+200*Math.sin(t*1.5);
+ if(mode==="approach") {
+  const p=(t%12)/12;
+  const rate=1.2-0.8*p;
+  amp=v*(0.15+0.85*p)*
+   (Math.sin(2*Math.PI*t/rate)>0.15?1:0.15);
+  hz=f+250*p;
+ }
+
+ osc.frequency.setTargetAtTime(hz,audioCtx.currentTime,0.05);
+ gain.gain.setTargetAtTime(amp,audioCtx.currentTime,0.04);
+
+ drawAudio();
+}
+
+function drawAudio() {
+ if(!audioActive)return;
+ const c=$("audioCanvas"),x=c.getContext("2d");
+ const data=new Uint8Array(analyser.fftSize);
+ analyser.getByteTimeDomainData(data);
+ x.clearRect(0,0,c.width,c.height);
+ x.strokeStyle="#55dbc5";x.lineWidth=3;x.beginPath();
+ data.forEach((v,i)=>{
+  const px=i*c.width/data.length;
+  const py=v/255*c.height;
+  if(i===0)x.moveTo(px,py);else x.lineTo(px,py);
+ });
+ x.stroke();
+ raf=requestAnimationFrame(audioUpdate);
+}
+
+function saveAudioRecord() {
+ db.experiments.unshift({
+  id:Date.now(),name:"Acoustic signal configuration",
+  division:"Division 01 - Acoustic Warning",
+  method:"Mode: "+$("soundMode").value+
+   "; Frequency: "+$("frequency").value+" Hz"+
+   "; Intensity setting: "+$("volume").value+"%"+
+   "; Interval: "+$("interval").value+" ms.",
+  results:"Configuration saved. Listening observations not recorded.",
+  date:new Date().toLocaleString()
+ });
+ saveDB();
+ alert("Configuration saved.");
+}
+
+// DIVISION 02 WAVEFORM SIMULATOR
+
+$("tactileFreq").oninput=drawTactile;
+$("waveType").onchange=drawTactile;
+$("cycles").oninput=()=>{
+ $("cyclesLabel").textContent=$("cycles").value;
+ drawTactile();
+};
+
+function waveValue(type,p) {
+ const s=Math.sin(2*Math.PI*p);
+ if(type==="square")return s>=0?1:-1;
+ if(type==="triangle")return 2/Math.PI*Math.asin(s);
+ if(type==="sawtooth")return 2*(p-Math.floor(p+0.5));
+ return s;
+}
+
+function drawTactile() {
+ if(!$("tactileCanvas"))return;
+ const c=$("tactileCanvas"),x=c.getContext("2d");
+ const w=c.width,h=c.height;
+ const f=Number($("tactileFreq").value);
+ const cycles=Number($("cycles").value);
+ const type=$("waveType").value;
+ $("tactileFreqLabel").textContent=f+" Hz";
+ $("cyclesLabel").textContent=cycles;
+ $("waveInfo").textContent=f+" Hz · "+type+" · "+cycles+" displayed cycles";
+
+ x.clearRect(0,0,w,h);
+ x.strokeStyle="#344658";x.lineWidth=1;
+ x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
+
+ x.strokeStyle="#55dbc5";x.lineWidth=3;x.beginPath();
+ for(let i=0;i<=w;i++) {
+  const p=i/w*cycles;
+  const y=h/2-waveValue(type,p)*h*0.38;
+  if(i===0)x.moveTo(i,y);else x.lineTo(i,y);
+ }
+ x.stroke();
+}
+
+// PRESSURE CALCULATOR
+
+function calculatePressure() {
+ const p=Number($("pressureInput").value);
+ if(!Number.isFinite(p)||p<=0) {
+  $("pressureResult").textContent="Invalid pressure";
+  $("pressureDetails").textContent="Enter a positive RMS pressure in Pascals.";
+  return;
+ }
+ const db=20*Math.log10(p/0.00002);
+ $("pressureResult").textContent=db.toFixed(2)+" dB SPL";
+ $("pressureDetails").textContent=
+  "Calculated from "+p+" Pa RMS relative to 20 µPa.";
+}
+
+// DATA EXPORT AND IMPORT
+
+function exportData() {
+ const content=JSON.stringify({
+  application:"Imad's Lab",
+  version:2,
+  exportedAt:new Date().toISOString(),
+  database:db
+ },null,2);
+ const blob=new Blob([content],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="imads-lab-backup.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function importData() {
+ const file=$("importFile").files[0];
+ if(!file)return alert("Choose a JSON backup first.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try {
+   const obj=JSON.parse(reader.result);
+   const incoming=obj.database||obj;
+   if(!Array.isArray(incoming.projects)||
+    !Array.isArray(incoming.notes)||
+    !Array.isArray(incoming.experiments)) {
+    throw new Error("Invalid backup format");
+   }
+   if(!confirm("Import and add these records to your current laboratory?"))return;
+   ["projects","notes","experiments"].forEach(k=>{
+    const existing=new Set(db[k].map(x=>String(x.id)));
+    incoming[k].forEach(x=>{
+     if(!existing.has(String(x.id)))db[k].push(x);
+    });
+   });
+   saveDB();
+   alert("Import completed.");
+  } catch(e) {
+   alert("Could not import: "+e.message);
+  }
+ };
+ reader.readAsText(file);
+}
+
+function renderStorage() {
+ let bytes=0;
+ try {
+  bytes=new Blob([JSON.stringify(db)]).size;
+ } catch(e){}
+ $("storageInfo").textContent=
+  db.projects.length+" projects · "+
+  db.notes.length+" notes · "+
+  db.experiments.length+" experiments · "+
+  (bytes/1024).toFixed(2)+" KB estimated data.";
+}
+
+function renderAll() {
+ $("projectCount").textContent=db.projects.length;
+ $("noteCount").textContent=db.notes.length;
+ $("experimentCount").textContent=db.experiments.length;
+ renderProjects();
+ renderNotes();
+ renderExperiments();
+ renderStorage();
+}
+
+renderAll();
+drawTactile();
+
+window.addEventListener("pagehide",stopAudio);
+</script>
+</body>
+</html>
